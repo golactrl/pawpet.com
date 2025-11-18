@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetStore - Premium Pet Care & Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0ea5a4;
+      --accent: #06b6d4;
+      --muted: #94a3b8;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fff, #f1f5f9); 
+      color: #111827; 
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { 
+      position: sticky; top: 0; 
+      background: rgba(255,255,255,.95); 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,.05); 
+      z-index: 100;
+      transition: all .3s;
+    }
+    .container { max-width: 1200px; margin: auto; padding: 1rem; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { 
+      display: flex; align-items: center; gap: 10px; 
+      cursor: pointer; 
+      transition: transform .2s;
+    }
+    .logo:hover { transform: scale(1.05); }
+    .logo div { 
+      background: linear-gradient(135deg, var(--brand), var(--accent)); 
+      color: #fff; 
+      width: 45px; 
+      height: 45px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      border-radius: 12px; 
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(14,165,164,.3);
+    }
+    .logo span { font-weight: 600; font-size: 1.2rem; }
+    .search { flex: 1; margin: 0 1rem; position: relative; max-width: 500px; }
+    .search input { 
+      width: 100%; 
+      padding: .75rem 1.25rem .75rem 2.5rem; 
+      border: 2px solid #e2e8f0; 
+      border-radius: 999px;
+      font-size: .95rem;
+      transition: all .3s;
+    }
+    .search input:focus { 
+      outline: none; 
+      border-color: var(--brand); 
+      box-shadow: 0 0 0 3px rgba(14,165,164,.1);
+    }
+    .search::before { 
+      content: "🔍"; 
+      position: absolute; 
+      left: 1rem; 
+      top: 50%; 
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .btn { 
+      background: linear-gradient(135deg, var(--brand), var(--accent)); 
+      color: #fff; 
+      border: none; 
+      padding: .65rem 1.5rem; 
+      border-radius: 999px; 
+      cursor: pointer; 
+      font-weight: 600;
+      transition: all .3s;
+      box-shadow: 0 4px 12px rgba(14,165,164,.3);
+    }
+    .btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 20px rgba(14,165,164,.4);
+    }
+    .btn:active { transform: translateY(0); }
+    /* Hero Section / Landing Page */
+    .hero { 
+      background: linear-gradient(135deg, rgba(14,165,164,.15), rgba(6,182,212,.1));
+      padding: 6rem 1rem;
+      text-align: center;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(14,165,164,.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+    .hero h1 { 
+      font-size: 4rem; 
+      font-weight: 800; 
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp .6s;
+      line-height: 1.2;
+    }
+    .hero .subtitle {
+      font-size: 1.5rem;
+      color: var(--dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      animation: fadeInUp .8s;
+    }
+    .hero p { 
+      font-size: 1.25rem; 
+      color: var(--muted); 
+      max-width: 650px; 
+      margin: 0 auto 2.5rem;
+      animation: fadeInUp 1s;
+      line-height: 1.8;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1.2s;
+    }
+    .btn-hero {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 1.25rem 3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all .3s;
+      box-shadow: 0 8px 24px rgba(14,165,164,.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.3);
+      transform: translate(-50%, -50%);
+      transition: width .6s, height .6s;
+    }
+    .btn-hero:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn-hero:hover { 
+      transform: translateY(-4px); 
+      box-shadow: 0 12px 32px rgba(14,165,164,.5);
+    }
+    .btn-hero:active { transform: translateY(-2px); }
+    .btn-hero span {
+      position: relative;
+      z-index: 1;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--brand);
+      border: 2px solid var(--brand);
+      padding: 1.25rem 3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all .3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+    .btn-secondary:hover {
+      background: var(--brand);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(14,165,164,.3);
+    }
+    .floating-icons {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .floating-icon {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.1;
+      animation: float 6s ease-in-out infinite;
+    }
+    .floating-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .floating-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+    .floating-icon:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+    .floating-icon:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 3s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .shop { padding: 2rem 1rem; }
+    .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn { 
+      background: #f1f5f9; 
+      border: none; 
+      padding: .5rem 1.25rem; 
+      border-radius: 999px; 
+      cursor: pointer;
+      font-weight: 500;
+      transition: all .3s;
+    }
+    .filter-btn:hover { 
+      background: #e2e8f0; 
+      transform: translateY(-2px);
+    }
+    .filter-btn.active { 
+      background: linear-gradient(135deg, var(--brand), var(--accent)); 
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14,165,164,.3);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card { 
+      background: #fff; 
+      border-radius: 1.25rem; 
+      box-shadow: 0 2px 8px rgba(0,0,0,.08); 
+      padding: 1.25rem; 
+      display: flex; 
+      flex-direction: column;
+      transition: all .3s;
+      overflow: hidden;
+      border: 1px solid #f1f5f9;
+    }
+    .card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 12px 24px rgba(0,0,0,.12);
+      border-color: var(--brand);
+    }
+    .card img { 
+      width: 100%; 
+      height: 200px; 
+      object-fit: cover; 
+      border-radius: .75rem; 
+      margin-bottom: 1rem;
+      transition: transform .3s;
+    }
+    .card:hover img { transform: scale(1.05); }
+    .card h3 { 
+      font-size: 1.15rem; 
+      margin-bottom: .5rem; 
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .muted { color: var(--muted); font-size: .9rem; }
+    .card-footer { 
+      margin-top: auto; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card-footer strong { 
+      font-size: 1.25rem; 
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .cart-overlay { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,.6); 
+      backdrop-filter: blur(4px);
+      z-index: 99; 
+      display: none; 
+      animation: fadeIn .3s;
+    }
+    .cart-overlay.open { display: block; }
+    .cart { 
+      position: fixed; 
+      right: 0; 
+      top: 0; 
+      width: 100%; 
+      max-width: 420px; 
+      height: 100%; 
+      background: #fff; 
+      box-shadow: -4px 0 20px rgba(0,0,0,.2); 
+      transform: translateX(100%); 
+      transition: transform .3s cubic-bezier(0.4, 0, 0.2, 1); 
+      display: flex; 
+      flex-direction: column; 
+      z-index: 100;
+    }
+    .cart.open { transform: translateX(0); }
+    .cart-header { 
+      padding: 1.5rem; 
+      border-bottom: 1px solid #eee; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #fff;
+    }
+    .cart-header strong { font-size: 1.2rem; }
+    .cart-header button {
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      border: none;
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all .3s;
+    }
+    .cart-header button:hover {
+      background: rgba(255,255,255,.3);
+    }
+    .cart-footer { 
+      padding: 1.5rem; 
+      border-top: 1px solid #eee; 
+      margin-top: auto;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-items { padding: 1rem; overflow-y: auto; flex: 1; }
+    .cart-item { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .cart-item img { width: 60px; height: 60px; border-radius: .4rem; object-fit: cover; }
+    .qty-btn { 
+      border: 2px solid #e2e8f0; 
+      background: #fff;
+      padding: .4rem .8rem; 
+      cursor: pointer; 
+      border-radius: .5rem;
+      font-weight: 600;
+      transition: all .3s;
+    }
+    .qty-btn:hover {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+    footer { 
+      background: linear-gradient(135deg, var(--dark), #1e293b); 
+      color: #fff;
+      padding: 3rem 1rem 1.5rem; 
+      margin-top: 4rem;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-section h3 {
+      color: var(--brand);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-section li {
+      margin-bottom: .5rem;
+    }
+    .footer-section a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-section a:hover {
+      color: var(--brand);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: #94a3b8;
+    }
+    @media (max-width:768px) { 
+      .hero { padding: 4rem 1rem; min-height: 70vh; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero .subtitle { font-size: 1.2rem; }
+      .hero p { font-size: 1.1rem; }
+      .btn-hero, .btn-secondary { padding: 1rem 2rem; font-size: 1rem; }
+      .breed-selection-page { padding: 2rem 1rem; min-height: 70vh; }
+      .breed-selection-header h2 { font-size: 2rem; }
+      .breed-selection-header p { font-size: 1rem; }
+      .breed-selection-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+      .animal-type-btn { padding: .75rem 1.5rem; font-size: 1rem; }
+    }
+    @media (max-width:600px) { 
+      .search { display:none; }
+      .hero { padding: 3rem 1rem; min-height: 60vh; }
+      .hero h1 { font-size: 2rem; }
+      .hero .subtitle { font-size: 1.1rem; }
+      .hero p { font-size: 1rem; }
+      .hero-buttons { flex-direction: column; }
+      .btn-hero, .btn-secondary { width: 100%; max-width: 300px; }
+      .floating-icon { font-size: 2rem; }
+      .breed-selection-page { padding: 1.5rem 1rem; min-height: 60vh; }
+      .breed-selection-header h2 { font-size: 1.75rem; }
+      .breed-selection-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; }
+      .breed-selection-card img { height: 140px; }
+      .breed-selection-card .breed-name { padding: .75rem; font-size: .9rem; }
+      .animal-type-tabs { gap: .5rem; }
+      .animal-type-btn { padding: .6rem 1rem; font-size: .9rem; }
+      .continue-btn { padding: .85rem 2rem; font-size: 1rem; width: 100%; max-width: 300px; }
+    }
+    /* Two-column featured images */
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0; }
+    .two-col figure { margin: 0; }
+    .two-col img { width: 100%; height: 280px; object-fit: cover; border-radius: .75rem; display: block; }
+    .two-col figcaption { margin-top: .4rem; color: var(--muted); font-size: .95rem; }
+    /* Dog breeds grid */
+    .breed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+    .breed-card { 
+      background: #fff; 
+      border-radius: .75rem; 
+      box-shadow: 0 2px 8px rgba(0,0,0,.08); 
+      overflow: hidden;
+      transition: all .3s;
+      cursor: pointer;
+    }
+    .breed-card:hover { 
+      transform: translateY(-4px); 
+      box-shadow: 0 8px 16px rgba(0,0,0,.12);
+    }
+    .breed-card img { 
+      width: 100%; 
+      height: 160px; 
+      object-fit: cover; 
+      display: block;
+      transition: transform .3s;
+    }
+    .breed-card:hover img { transform: scale(1.1); }
+    .breed-card .name { 
+      padding: .75rem; 
+      font-weight: 600; 
+      font-size: .95rem;
+      text-align: center;
+    }
+    /* Breed Selection Page */
+    .breed-selection-page {
+      min-height: 80vh;
+      padding: 4rem 1rem;
+      display: none;
+      animation: fadeIn .5s;
+    }
+    .breed-selection-page.active {
+      display: block;
+    }
+    .breed-selection-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .breed-selection-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .breed-selection-header p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .animal-type-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .animal-type-btn {
+      background: #f1f5f9;
+      border: 2px solid transparent;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all .3s;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .animal-type-btn:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+    .animal-type-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(14,165,164,.3);
+    }
+    .breed-selection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .breed-selection-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      overflow: hidden;
+      transition: all .3s;
+      cursor: pointer;
+      border: 3px solid transparent;
+      text-align: center;
+    }
+    .breed-selection-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,.15);
+      border-color: var(--brand);
+    }
+    .breed-selection-card.selected {
+      border-color: var(--brand);
+      box-shadow: 0 8px 20px rgba(14,165,164,.4);
+      background: linear-gradient(135deg, rgba(14,165,164,.05), rgba(6,182,212,.05));
+    }
+    .breed-selection-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .breed-selection-card .breed-name {
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    .breed-selection-card.selected .breed-name {
+      color: var(--brand);
+    }
+    .continue-to-shop {
+      text-align: center;
+      margin-top: 3rem;
+      display: none;
+    }
+    .continue-to-shop.active {
+      display: block;
+      animation: fadeInUp .5s;
+    }
+    .continue-btn {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all .3s;
+      box-shadow: 0 8px 24px rgba(14,165,164,.4);
+    }
+    .continue-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(14,165,164,.5);
+    }
+    .continue-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    /* Separate Information Pages */
+    .info-page {
+      min-height: 80vh;
+      padding: 4rem 1rem;
+      display: none;
+      animation: fadeIn .5s;
+    }
+    .info-page.active {
+      display: block;
+    }
+    .info-page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .info-page-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .info-page-header p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    .back-to-home {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .back-btn {
+      background: #f1f5f9;
+      color: var(--brand);
+      border: 2px solid var(--brand);
+      padding: .75rem 2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all .3s;
+    }
+    .back-btn:hover {
+      background: var(--brand);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    /* Pet info tabs */
+    .info-section { 
+      background: linear-gradient(135deg, rgba(14,165,164,.05), rgba(6,182,212,.05)); 
+      padding: 3rem 1rem; 
+      margin: 3rem 0; 
+      border-radius: 1.5rem;
+      border: 1px solid rgba(14,165,164,.1);
+    }
+    .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; }
+    .tab-btn { background: transparent; border: none; padding: .75rem 1.25rem; cursor: pointer; font-size: .95rem; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .3s; }
+    .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+    .tab-content { display: none; animation: fadeIn .3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .info-card { 
+      background: #fff; 
+      padding: 1.5rem; 
+      border-radius: 1rem; 
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      transition: all .3s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,.12);
+    }
+    .info-card h3 { color: var(--brand); margin-bottom: .75rem; font-size: 1.1rem; }
+    .info-card ul { list-style: none; padding: 0; }
+    .info-card li { padding: .4rem 0; border-bottom: 1px solid #f1f5f9; }
+    .info-card li:last-child { border-bottom: none; }
+    .info-card li::before { content: "✓ "; color: var(--brand); font-weight: bold; margin-right: .5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo" onclick="showShop()">
+        <div>PS</div><span>PetStore</span>
+      </div>
+      <div class="search">
+        <input type="text" id="search" placeholder="Search..." oninput="filterProducts()">
+      </div>
+      <button class="btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- Hero Section / Landing Page -->
+  <section class="hero" id="landing">
+    <div class="floating-icons">
+      <div class="floating-icon">🐕</div>
+      <div class="floating-icon">🐈</div>
+      <div class="floating-icon">🐾</div>
+      <div class="floating-icon">🦴</div>
+    </div>
+    <div class="container">
+      <h1>🐾 Welcome to PetStore</h1>
+      <div class="subtitle">Premium Pet Care & Supplies</div>
+      <p>Your one-stop shop for premium pet care products, expert advice, and everything your furry friends need to thrive! Discover quality food, toys, accessories, and expert guidance for your beloved pets.</p>
+      <div class="hero-buttons">
+        <button class="btn-hero" onclick="showBreedSelection()">
+          <span>🛒 Shop Now</span>
+        </button>
+        <button class="btn-secondary" onclick="showInfoPage('health')">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breed Selection Page -->
+  <section class="container breed-selection-page" id="breed-selection">
+    <div class="breed-selection-header">
+      <h2>🐾 Choose Your Pet's Breed</h2>
+      <p>Select your pet's breed to find the perfect products tailored for them</p>
+    </div>
+    
+    <div class="animal-type-tabs">
+      <button class="animal-type-btn active" onclick="showAnimalBreeds('dog', this)">
+        🐕 Dogs
+      </button>
+      <button class="animal-type-btn" onclick="showAnimalBreeds('cat', this)">
+        🐈 Cats
+      </button>
+      <button class="animal-type-btn" onclick="showAnimalBreeds('all', this)">
+        🐾 All Pets
+      </button>
+    </div>
+
+    <div id="breed-cards-container" class="breed-selection-grid">
+      <!-- Dog breeds will be loaded here -->
+    </div>
+
+    <div class="continue-to-shop" id="continue-to-shop">
+      <p style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--muted);">Selected: <strong id="selected-breed-name" style="color: var(--brand);">None</strong></p>
+      <button class="continue-btn" id="continue-btn" onclick="proceedToShop()" disabled>
+        Continue to Shop →
+      </button>
+    </div>
+  </section>
+
+  <main class="container shop" id="shop">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="products"></div>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart" id="cart">
+    <div class="cart-header">
+      <strong>Your Cart</strong>
+      <button onclick="toggleCart()">Close</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div>Total: $<span id="cart-total">0.00</span></div>
+      <button class="btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Featured two-column images -->
+  <section class="container" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" style="font-size:1.25rem; margin: 1rem 0 .5rem;">Featured</h2>
+    <div class="two-col">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1595433707802-8f6d1a4e1b6d?q=80" alt="Eco-Feather Wand" onerror="this.src='https://via.placeholder.com/600x280?text=Eco-Feather+Wand'">
+        <figcaption>Eco-Feather Wand</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1601758123927-0c9f3d7f8e9a?q=80" alt="Cozy Cave Bed" onerror="this.src='https://via.placeholder.com/600x280?text=Cozy+Cave+Bed'">
+        <figcaption>Cozy Cave Bed</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Health Information Page -->
+  <section class="container info-page" id="health-page">
+    <div class="info-page-header">
+      <h2>🏥 Pet Health Information</h2>
+      <p>Comprehensive guide to keeping your pets healthy and happy</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Vaccination Schedule</h3>
+        <ul>
+          <li>Puppies: 6-8 weeks, 10-12 weeks, 14-16 weeks</li>
+          <li>Kittens: 6-8 weeks, 10-12 weeks, 14-16 weeks</li>
+          <li>Annual boosters for dogs and cats</li>
+          <li>Rabies vaccination (required by law)</li>
+          <li>DHPP for dogs (Distemper, Hepatitis, Parvovirus, Parainfluenza)</li>
+          <li>FVRCP for cats (Feline Viral Rhinotracheitis, Calicivirus, Panleukopenia)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Regular Checkups</h3>
+        <ul>
+          <li>Annual wellness exams for adult pets</li>
+          <li>Bi-annual exams for senior pets (7+ years)</li>
+          <li>Dental checkups every 6-12 months</li>
+          <li>Weight monitoring and nutrition counseling</li>
+          <li>Parasite prevention (fleas, ticks, heartworms)</li>
+          <li>Blood work for early disease detection</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Exercise & Activity</h3>
+        <ul>
+          <li>Dogs: 30-60 minutes daily exercise</li>
+          <li>Multiple short walks better than one long walk</li>
+          <li>Mental stimulation through puzzles and training</li>
+          <li>Cats: 15-20 minutes active play daily</li>
+          <li>Interactive toys for indoor cats</li>
+          <li>Monitor for signs of fatigue or overexertion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="back-to-home">
+      <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Foods Information Page -->
+  <section class="container info-page" id="foods-page">
+    <div class="info-page-header">
+      <h2>🍽️ Pet Nutrition & Foods</h2>
+      <p>Essential nutrition guidelines for your pets' optimal health</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Dog Nutrition</h3>
+        <ul>
+          <li>High-quality protein sources (chicken, beef, fish)</li>
+          <li>Balanced diet with carbohydrates and healthy fats</li>
+          <li>Puppies: 3-4 meals daily until 6 months</li>
+          <li>Adult dogs: 2 meals daily</li>
+          <li>Senior dogs: Easily digestible, lower calorie options</li>
+          <li>Avoid toxic foods: chocolate, grapes, onions, garlic</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Cat Nutrition</h3>
+        <ul>
+          <li>Obligate carnivores - require high protein</li>
+          <li>Wet food for hydration (cats drink less water)</li>
+          <li>Kittens: 4-5 small meals daily</li>
+          <li>Adult cats: 2-3 meals daily</li>
+          <li>Free-feeding can lead to obesity</li>
+          <li>Never feed dogs' food to cats</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Feeding Guidelines</h3>
+        <ul>
+          <li>Follow package instructions based on weight</li>
+          <li>Measure portions to prevent overfeeding</li>
+          <li>Provide fresh water at all times</li>
+          <li>Gradual transition when changing food (7-10 days)</li>
+          <li>Treats should be less than 10% of daily calories</li>
+          <li>Consult vet for special dietary needs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="back-to-home">
+      <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Diseases Information Page -->
+  <section class="container info-page" id="diseases-page">
+    <div class="info-page-header">
+      <h2>🦠 Common Pet Diseases</h2>
+      <p>Learn about common diseases and how to prevent them</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Common Dog Diseases</h3>
+        <ul>
+          <li>Parvovirus: Highly contagious, prevent with vaccination</li>
+          <li>Canine Distemper: Respiratory and neurological symptoms</li>
+          <li>Kennel Cough: Contagious respiratory infection</li>
+          <li>Heartworm: Transmitted by mosquitoes, fatal if untreated</li>
+          <li>Lyme Disease: Tick-borne, causes joint pain</li>
+          <li>Dental Disease: Most common health issue in dogs</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Common Cat Diseases</h3>
+        <ul>
+          <li>Feline Upper Respiratory Infection: Like a cold</li>
+          <li>Feline Leukemia Virus (FeLV): Weakens immune system</li>
+          <li>Feline Immunodeficiency Virus (FIV): Similar to HIV</li>
+          <li>Feline Panleukopenia: Also called "feline distemper"</li>
+          <li>Kidney Disease: Common in older cats</li>
+          <li>Diabetes: Often related to obesity</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Prevention & Early Signs</h3>
+        <ul>
+          <li>Watch for: lethargy, loss of appetite, vomiting</li>
+          <li>Behavior changes: hiding, aggression, excessive vocalization</li>
+          <li>Physical signs: coughing, limping, discharge</li>
+          <li>Keep vaccinations current</li>
+          <li>Regular parasite prevention</li>
+          <li>Immediate vet visit if symptoms appear</li>
+        </ul>
+      </div>
+    </div>
+    <div class="back-to-home">
+      <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Grooming Information Page -->
+  <section class="container info-page" id="grooming-page">
+    <div class="info-page-header">
+      <h2>✨ Pet Grooming Guide</h2>
+      <p>Essential grooming tips and routines for your pets</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Dog Grooming</h3>
+        <ul>
+          <li>Brushing: Daily for long-haired, weekly for short-haired</li>
+          <li>Bathing: Every 4-6 weeks or when dirty</li>
+          <li>Nail trimming: Every 2-4 weeks</li>
+          <li>Ear cleaning: Weekly, especially floppy-eared breeds</li>
+          <li>Teeth brushing: Daily with pet-safe toothpaste</li>
+          <li>Professional grooming: Every 6-8 weeks for long-haired breeds</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Cat Grooming</h3>
+        <ul>
+          <li>Self-grooming: Most cats groom themselves</li>
+          <li>Brushing: Weekly for short-haired, daily for long-haired</li>
+          <li>Bathing: Rarely needed (cats are clean)</li>
+          <li>Nail trimming: Every 2-3 weeks</li>
+          <li>Hairball prevention: Regular brushing and special diets</li>
+          <li>Dental care: Daily brushing or dental treats</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Grooming Products</h3>
+        <ul>
+          <li>Pet-safe shampoos and conditioners</li>
+          <li>Brushes: Slicker brush, undercoat rake, comb</li>
+          <li>Nail clippers: Scissor-style or guillotine</li>
+          <li>Ear cleaning solution and cotton balls</li>
+          <li>Pet toothbrush and enzymatic toothpaste</li>
+          <li>Grooming wipes for quick cleanups</li>
+        </ul>
+      </div>
+    </div>
+    <div class="back-to-home">
+      <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Products Information Page -->
+  <section class="container info-page" id="products-page">
+    <div class="info-page-header">
+      <h2>🛍️ Essential Pet Products</h2>
+      <p>Must-have products for every pet owner</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Essential Products</h3>
+        <ul>
+          <li>Food and water bowls (stainless steel recommended)</li>
+          <li>Comfortable bed or crate</li>
+          <li>Leash and collar with ID tags</li>
+          <li>Interactive toys for mental stimulation</li>
+          <li>Scratching post for cats</li>
+          <li>Litter box and litter for cats</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Health & Safety</h3>
+        <ul>
+          <li>First aid kit for pets</li>
+          <li>Flea and tick prevention products</li>
+          <li>Heartworm prevention medication</li>
+          <li>Pet carrier for travel and vet visits</li>
+          <li>Microchip for permanent identification</li>
+          <li>Pet insurance for unexpected medical costs</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Training & Enrichment</h3>
+        <ul>
+          <li>Training treats (small, low-calorie)</li>
+          <li>Clicker for positive reinforcement training</li>
+          <li>Puzzle toys for mental exercise</li>
+          <li>Chew toys for teething puppies</li>
+          <li>Cat trees and climbing structures</li>
+          <li>Treat-dispensing toys for engagement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="back-to-home">
+      <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PetStore</h3>
+        <p style="color: #cbd5e1; line-height: 1.8;">Your trusted partner in pet care. We're committed to providing the best products and information for your beloved pets.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#" onclick="showShop(); return false;">Shop</a></li>
+          <li><a href="#" onclick="showInfoPage('health'); return false;">Health</a></li>
+          <li><a href="#" onclick="showInfoPage('foods'); return false;">Foods</a></li>
+          <li><a href="#" onclick="showInfoPage('diseases'); return false;">Diseases</a></li>
+          <li><a href="#" onclick="showInfoPage('grooming'); return false;">Grooming</a></li>
+          <li><a href="#" onclick="showInfoPage('products'); return false;">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PetStore — Made with ❤️ for pets everywhere</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {id:1, name:'Crunchy Kibble - Chicken', category:'Dog Food', price:12.99, img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80'},
+      {id:2, name:'Salmon Bites - Grain Free', category:'Cat Food', price:9.49, img:'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80'},
+      {id:3, name:'Eco-Feather Wand', category:'Toys', price:7.5, img:'https://images.unsplash.com/photo-1595433707802-8f6d1a4e1b6d?q=80'},
+      {id:4, name:'Cozy Cave Bed - Small', category:'Beds', price:29, img:'https://images.unsplash.com/photo-1601758123927-0c9f3d7f8e9a?q=80'},
+      {id:5, name:'Chew Rope - Durable', category:'Toys', price:6.99, img:'https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80'},
+      {id:6, name:'Natural Collar - Blue', category:'Accessories', price:11.25, img:'https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80'}
+    ];
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    let activeCategory = 'All';
+
+    function renderProducts() {
+      const grid = document.getElementById('products');
+      const searchInput = document.getElementById('search');
+      if (!grid) return;
+      const query = searchInput ? searchInput.value.toLowerCase() : '';
+      grid.innerHTML = '';
+      products.filter(p => 
+        (activeCategory==='All' || p.category===activeCategory) &&
+        p.name.toLowerCase().includes(query)
+      ).forEach(p=>{
+        grid.innerHTML += `
+          <div class='card'>
+            <img src='${p.img}' alt='${p.name}' onerror="this.src='https://via.placeholder.com/250x180?text=No+Image'"/>
+            <h3>${p.name}</h3>
+            <div class='muted'>${p.category}</div>
+            <div class='card-footer'>
+              <strong>$${p.price.toFixed(2)}</strong>
+              <button class='btn' onclick='addToCart(${p.id})'>Add</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function renderFilters() {
+      const cats = ['All', ...new Set(products.map(p=>p.category))];
+      const container = document.getElementById('filters');
+      if (!container) return;
+      container.innerHTML = cats.map(c=>`<button class='filter-btn ${c===activeCategory?'active':''}' onclick='setCategory("${c}")'>${c}</button>`).join('');
+    }
+
+    function setCategory(cat){ activeCategory = cat; renderFilters(); renderProducts(); }
+    function filterProducts(){ renderProducts(); }
+
+    function addToCart(id){
+      const prod = products.find(p=>p.id===id);
+      if(!prod) return;
+      const existing = cart.find(c=>c.id===id);
+      if(existing) {
+        existing.qty++;
+      } else {
+        cart.push({...prod, qty:1});
+      }
+      updateCart();
+    }
+
+    function updateCart(){
+      try {
+        localStorage.setItem('cart', JSON.stringify(cart));
+      } catch(e) {
+        console.error('Failed to save cart to localStorage:', e);
+      }
+      const cartCountEl = document.getElementById('cart-count');
+      if (cartCountEl) {
+        cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+      }
+      const container = document.getElementById('cart-items');
+      if (!container) return;
+      container.innerHTML = '';
+      let total = 0;
+      cart.forEach(item=>{
+        total += item.price*item.qty;
+        container.innerHTML += `
+          <div class='cart-item'>
+            <img src='${item.img}' alt='${item.name}' onerror="this.src='https://via.placeholder.com/60x60?text=No+Image'"/>
+            <div style='flex:1'>
+              <div>${item.name}</div>
+              <div class='muted'>$${item.price.toFixed(2)}</div>
+              <div>
+                <button class='qty-btn' onclick='changeQty(${item.id},-1)'>-</button>
+                ${item.qty}
+                <button class='qty-btn' onclick='changeQty(${item.id},1)'>+</button>
+                <button onclick='removeItem(${item.id})' style='color:red;font-size:.8rem;'>Remove</button>
+              </div>
+            </div>
+          </div>`;
+      });
+      const cartTotalEl = document.getElementById('cart-total');
+      if (cartTotalEl) {
+        cartTotalEl.textContent = total.toFixed(2);
+      }
+    }
+
+    function changeQty(id,delta){
+      const item = cart.find(c=>c.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) {
+        cart = cart.filter(c=>c.id!==id);
+      }
+      updateCart();
+    }
+
+    function removeItem(id){ cart = cart.filter(c=>c.id!==id); updateCart(); }
+
+    function toggleCart(){
+      const cart = document.getElementById('cart');
+      const overlay = document.getElementById('cart-overlay');
+      if (cart && overlay) {
+        cart.classList.toggle('open');
+        overlay.classList.toggle('open');
+      }
+    }
+
+    function checkout(){ alert('Demo checkout!'); cart=[]; updateCart(); toggleCart(); }
+
+    let selectedBreed = null;
+    let selectedAnimalType = 'dog';
+
+    const breedData = {
+      dog: [
+        {name: 'Labrador Retriever', img: 'https://images.unsplash.com/photo-1567752881298-894bb81f9379?q=80'},
+        {name: 'German Shepherd', img: 'https://images.unsplash.com/photo-1558944351-c0a1f1a6ecb9?q=80'},
+        {name: 'Golden Retriever', img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80'},
+        {name: 'Bulldog', img: 'https://images.unsplash.com/photo-1568572933382-74d440642117?q=80'},
+        {name: 'Poodle', img: 'https://images.unsplash.com/photo-1548199973-0b3c1f3d33a2?q=80'},
+        {name: 'Beagle', img: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80'},
+        {name: 'Rottweiler', img: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80'},
+        {name: 'Yorkshire Terrier', img: 'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?q=80'}
+      ],
+      cat: [
+        {name: 'Persian', img: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?q=80'},
+        {name: 'Maine Coon', img: 'https://images.unsplash.com/photo-1513245543132-31f507417b26?q=80'},
+        {name: 'British Shorthair', img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80'},
+        {name: 'Ragdoll', img: 'https://images.unsplash.com/photo-1534361960057-19889d68a6f2?q=80'},
+        {name: 'Siamese', img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80'},
+        {name: 'Bengal', img: 'https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?q=80'},
+        {name: 'American Shorthair', img: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?q=80'},
+        {name: 'Scottish Fold', img: 'https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80'}
+      ]
+    };
+
+    function showBreedSelection(){
+      const landing = document.getElementById('landing');
+      const breedSelection = document.getElementById('breed-selection');
+      if (breedSelection && landing) {
+        landing.style.display = 'none';
+        breedSelection.classList.add('active');
+        breedSelection.scrollIntoView({behavior:'smooth'});
+        showAnimalBreeds('dog', document.querySelector('.animal-type-btn'));
+      }
+    }
+
+    function showAnimalBreeds(animalType, element){
+      selectedAnimalType = animalType;
+      selectedBreed = null;
+      
+      // Update active tab
+      document.querySelectorAll('.animal-type-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      if (element) {
+        element.classList.add('active');
+      }
+
+      const container = document.getElementById('breed-cards-container');
+      const continueSection = document.getElementById('continue-to-shop');
+      const continueBtn = document.getElementById('continue-btn');
+      const selectedBreedName = document.getElementById('selected-breed-name');
+
+      if (!container) return;
+
+      let breeds = [];
+      if (animalType === 'all') {
+        breeds = [...breedData.dog, ...breedData.cat];
+      } else {
+        breeds = breedData[animalType] || [];
+      }
+
+      container.innerHTML = breeds.map(breed => `
+        <div class="breed-selection-card" onclick="selectBreed('${breed.name}', this)">
+          <img src="${breed.img}" alt="${breed.name}" onerror="this.src='https://via.placeholder.com/200x180?text=${breed.name}'">
+          <div class="breed-name">${breed.name}</div>
+        </div>
+      `).join('');
+
+      // Reset continue section
+      continueSection.classList.remove('active');
+      continueBtn.disabled = true;
+      selectedBreedName.textContent = 'None';
+    }
+
+    function selectBreed(breedName, element){
+      selectedBreed = breedName;
+      
+      // Update UI
+      document.querySelectorAll('.breed-selection-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      if (element) {
+        element.classList.add('selected');
+      }
+
+      // Show continue button
+      const continueSection = document.getElementById('continue-to-shop');
+      const continueBtn = document.getElementById('continue-btn');
+      const selectedBreedName = document.getElementById('selected-breed-name');
+
+      if (continueSection && continueBtn && selectedBreedName) {
+        continueSection.classList.add('active');
+        continueBtn.disabled = false;
+        selectedBreedName.textContent = breedName;
+      }
+    }
+
+    function proceedToShop(){
+      if (!selectedBreed) return;
+      
+      const breedSelection = document.getElementById('breed-selection');
+      const shop = document.getElementById('shop');
+      
+      if (breedSelection) {
+        breedSelection.classList.remove('active');
+      }
+      
+      if (shop) {
+        shop.scrollIntoView({behavior:'smooth'});
+        // Optionally filter products by breed/animal type
+        if (selectedAnimalType !== 'all') {
+          setCategory(selectedAnimalType === 'dog' ? 'Dog Food' : 'Cat Food');
+        }
+      }
+    }
+
+    function showShop(){
+      const shop = document.getElementById('shop');
+      if (shop) {
+        shop.scrollIntoView({behavior:'smooth'});
+      }
+    }
+
+    function showInfoPage(pageName){
+      // Hide all pages and sections
+      document.querySelectorAll('.info-page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById('landing').style.display = 'none';
+      document.getElementById('breed-selection').classList.remove('active');
+      document.getElementById('shop').parentElement.style.display = 'none';
+      
+      // Show selected page
+      const page = document.getElementById(pageName + '-page');
+      if (page) {
+        page.classList.add('active');
+        page.scrollIntoView({behavior:'smooth'});
+      }
+    }
+
+    function showHome(){
+      // Hide all pages
+      document.querySelectorAll('.info-page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById('breed-selection').classList.remove('active');
+      
+      // Show landing page
+      const landing = document.getElementById('landing');
+      const shop = document.getElementById('shop').parentElement;
+      if (landing) {
+        landing.style.display = 'flex';
+        shop.style.display = 'block';
+        landing.scrollIntoView({behavior:'smooth'});
+      }
+    }
+
+    renderFilters(); renderProducts(); updateCart();
+  </script>
+</body>
+</html>
